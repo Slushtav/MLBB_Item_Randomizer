@@ -1,35 +1,82 @@
+// ===========================
+// DATA
+// ===========================
 
-const items = [
-    { name: "Blade of Despair", img: "https://static.wikia.nocookie.net/mobile-legends/images/5/59/Blade_of_Despair.png" },
-    { name: "Endless Battle", img: "https://static.wikia.nocookie.net/mobile-legends/images/1/19/Endless_Battle.png" },
-    { name: "Berserker's Fury", img: "https://static.wikia.nocookie.net/mobile-legends/images/2/28/Berserker%27s_Fury.png" },
-    { name: "Malefic Roar", img: "https://static.wikia.nocookie.net/mobile-legends/images/0/02/Malefic_Roar.png" },
-    { name: "Demon Hunter Sword", img: "https://static.wikia.nocookie.net/mobile-legends/images/4/4d/Demon_Hunter_Sword.png" },
-    { name: "Immortality", img: "https://static.wikia.nocookie.net/mobile-legends/images/2/2c/Immortality.png" },
-    { name: "Athena's Shield", img: "https://static.wikia.nocookie.net/mobile-legends/images/7/7c/Athena%27s_Shield.png" },
-    { name: "Holy Crystal", img: "https://static.wikia.nocookie.net/mobile-legends/images/e/e1/Holy_Crystal.png" },
-    { name: "Divine Glaive", img: "https://static.wikia.nocookie.net/mobile-legends/images/f/f8/Divine_Glaive.png" },
-    { name: "Winter Truncheon", img: "https://static.wikia.nocookie.net/mobile-legends/images/3/3f/Winter_Truncheon.png" }
+const coreItems = [
+ "Antique Cuirass","Athena's Shield","Berserker's Fury","Blade Armor","Blade of Despair",
+ "Blade of the Heptaseas","Blood Wings","Brute Force Breastplate","Clock of Destiny",
+ "Concentrated Energy","Corrosion Scythe","Cursed Helmet","Demon Hunter Sword","Divine Glaive",
+ "Dominance Ice","Enchanted Talisman","Endless Battle","Feather of Heaven",
+ "Fleeting Time","Genius Wand","Glowing Wand","Golden Staff",
+ "Guardian Helmet","Haas's Claws","Holy Crystal","Hunter Strike",
+ "Immortality","Lightning Truncheon","Malefic Roar","Oracle",
+ "Queen's Wings","Radiant Armor","Rose Gold Meteor","Sea Halberd",
+ "Thunder Belt","Twilight Armor","War Axe","Wind of Nature",
+ "Windtalker","Winter Crown"
 ];
 
-function randomizeItems() {
-    let shuffled = [...items].sort(() => 0.5 - Math.random());
-    let selected = shuffled.slice(0, 6);
+const boots = [
+ "Arcane Boots","Demon Boots","Magic Boots",
+ "Rapid Boots","Swift Boots","Tough Boots","Warrior Boots"
+];
 
+// ===========================
+// HELPER
+// ===========================
+
+function shuffle(array) {
+    return [...array].sort(() => 0.5 - Math.random());
+}
+
+// ===========================
+// GACHA SYSTEM
+// ===========================
+
+function startGacha() {
+
+    const includeBoots = document.getElementById("includeBoots").checked;
     const resultDiv = document.getElementById("result");
     resultDiv.innerHTML = "";
 
-    selected.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-            <img src="${item.img}" alt="${item.name}">
-            <h3>${item.name}</h3>
-        `;
-        resultDiv.appendChild(card);
-    });
-}
+    let rollingInterval;
+    let duration = 1500; // 1.5 detik
+    let intervalSpeed = 100;
 
-function resetItems() {
-    document.getElementById("result").innerHTML = "";
+    // Tampilkan rolling dummy
+    rollingInterval = setInterval(() => {
+        resultDiv.innerHTML = "";
+
+        for (let i = 0; i < 6; i++) {
+            const div = document.createElement("div");
+            div.className = "card";
+            div.textContent = coreItems[Math.floor(Math.random() * coreItems.length)];
+            resultDiv.appendChild(div);
+        }
+
+    }, intervalSpeed);
+
+    // Stop rolling dan tampilkan hasil final
+    setTimeout(() => {
+        clearInterval(rollingInterval);
+
+        let finalBuild = [];
+
+        if (includeBoots) {
+            const randomBoot = shuffle(boots)[0];
+            finalBuild.push(randomBoot);
+            finalBuild = finalBuild.concat(shuffle(coreItems).slice(0, 5));
+        } else {
+            finalBuild = shuffle(coreItems).slice(0, 6);
+        }
+
+        resultDiv.innerHTML = "";
+
+        finalBuild.forEach(item => {
+            const div = document.createElement("div");
+            div.className = "card final";
+            div.textContent = item;
+            resultDiv.appendChild(div);
+        });
+
+    }, duration);
 }
