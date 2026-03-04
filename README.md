@@ -1,6 +1,6 @@
 # MLBB Item Randomizer
 
-Randomizer build item untuk Mobile Legends dengan sistem gacha animation.
+Randomizer build item untuk Mobile Legend
 
 🔗 Live Demo:
 https://slushtav.github.io/MLBB_Item_Randomizer/
